@@ -10,6 +10,8 @@ python run.py
 
 That's the one command. It uses the project's `.venv`, builds the web app if its code changed, and opens http://127.0.0.1:8000. Press Ctrl+C to stop.
 
+On Windows you can skip the terminal: double-click **Start Fragnade.cmd** in the project folder. A window opens with the app running; close that window to stop it. For a desktop icon, right-click the file, choose **Show more options › Send to › Desktop (create shortcut)**.
+
 ### Open it on your phone over Wi-Fi
 
 Stop the running server with Ctrl+C, then start:
@@ -43,7 +45,7 @@ Options: `python run.py --port 8001 --no-browser --data D:\elsewhere --no-fragra
 Each friend gets their own copy with its own empty collection. Your collection, page cache and search key live in `data/`, which is never shared.
 
 1. Send them the repository link (https://github.com/yahiahammad/Fragnade) to download as a zip, or make one yourself from committed code only: `git archive -o fragnade.zip HEAD`.
-2. They unzip it, install Python 3.13 and Node.js as above, open PowerShell in the folder and run `python run.py`.
+2. They unzip it, install Python 3.13 and Node.js as above, and double-click **Start Fragnade.cmd** (or run `python run.py` in a terminal in that folder).
 3. To update them later, commit your changes and send a new zip. Their `data/` folder stays when they unzip over the old copy.
 
 Some tests use saved Fragrantica, Parfumo and Emarati Scents pages in a local `fixtures/` folder. Those pages aren't published with the code, so without them those tests are skipped and the rest still run.
