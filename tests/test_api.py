@@ -43,6 +43,11 @@ def test_import_saved_file_keeps_browser_votes(client):
     assert p["data"]["votes"]["longevity"]["long lasting"] == "6.4k"
 
 
+def test_import_rejects_files_over_the_limit(client):
+    r = client.post("/api/import", files={"file": ("big.html", b"x" * 20_000_001)})
+    assert r.status_code == 400 and "too big" in r.json()["detail"]
+
+
 def test_import_rejects_other_pages(client):
     page = (FIX / "emarati-product.html").read_bytes()
     assert client.post("/api/import", files={"file": ("x.html", page)}).status_code == 400

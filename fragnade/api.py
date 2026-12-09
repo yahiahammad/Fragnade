@@ -114,7 +114,7 @@ def add(req: AddReq):
 
 @app.post("/api/import")
 async def import_file(file: UploadFile = File(...), status: str = Form("")):
-    raw = await file.read()
+    raw = await file.read(20_000_001)  # never hold more than the limit in memory
     if len(raw) > 20_000_000:
         raise ValueError("That file is too big for a saved perfume page.")
     return service.import_html(raw.decode("utf-8", errors="replace"), status or None)
