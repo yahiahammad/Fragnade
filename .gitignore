@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+node_modules/
+web/dist/
+.env
+web/node_modules/
+.claude/
+NEXT_SESSION_PROMPT.md
+try_scrapling.py
+fixtures/
